@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Empadronamiento Daniela</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div id="login-container" class="card login-card">
+    <div class="login-header">
+      <h1 class="app-title">🏛️ Municipalidad de Órganos</h1>
+      <p class="subtitle">Sistema de empadronamiento ciudadano<br>Proyecto Daniela</p>
+    </div>
+    <div class="login-form-wrapper">
+      <h2 class="card-title">Iniciar sesión</h2>
+      <form id="login-form" class="form-column">
+        <label>Correo institucional</label>
+        <input type="email" id="email" placeholder="correo@muni.gob.pe" required>
+        <label>Contraseña</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+        <p id="login-error" class="error"></p>
+        <button type="submit" class="btn primary full">Ingresar</button>
+      </form>
+    </div>
+  </div>
+
+
+  <div id="app" class="card app-card hidden">
+
+    <header class="app-header">
+      <div>
+        <h1 class="app-title">📋 Empadronamiento Daniela</h1>
+        <p class="subtitle">Registro de asentamientos humanos</p>
+      </div>
+      <button id="btn-logout" class="btn secondary">🚪 Cerrar sesión</button>
+    </header>
+
+    <div class="top-bar">
+      <div class="field">
+        <label>Filtrar por AA.HH</label>
+        <select id="filtro-aahh">
+          <option value="todos">Todos los distritos</option>
+          <option value="Pueblo Nuevo">Pueblo Nuevo</option>
+          <option value="Boque Mimbela">Boque Mimbela</option>
+          <option value="San Pedro">San Pedro</option>
+          <option value="San Antonio">San Antonio</option>
+          <option value="Francisco Arca">Francisco Arca</option>
+          <option value="J. Peña Quiroga">J. Peña Quiroga</option>
+          <option value="Nueva Esperanza">Nueva Esperanza</option>
+          <option value="Miraflores AA.HH">Miraflores AA.HH</option>
+          <option value="Las Mercedes">Las Mercedes</option>
+          <option value="El Nuro">El Nuro</option>
+        </select>
+      </div>
+      <div class="export-buttons">
+        <button id="btn-excel" class="btn btn-excel">📊 Descargar Excel</button>
+        <button id="btn-pdf" class="btn btn-pdf">📄 Descargar PDF</button>
+      </div>
+    </div>
+
+
+    <form id="form-registro" class="form-row">
+      <div class="field">
+        <label>Asentamiento humano</label>
+        <select id="aa" required>
+          <option value="">Seleccione AA.HH</option>
+          <option value="Pueblo Nuevo">Pueblo Nuevo</option>
+          <option value="Boque Mimbela">Boque Mimbela</option>
+          <option value="San Pedro">San Pedro</option>
+          <option value="San Antonio">San Antonio</option>
+          <option value="Francisco Arca">Francisco Arca</option>
+          <option value="J. Peña Quiroga">J. Peña Quiroga</option>
+          <option value="Nueva Esperanza">Nueva Esperanza</option>
+          <option value="Miraflores AA.HH">Miraflores AA.HH</option>
+          <option value="Las Mercedes">Las Mercedes</option>
+          <option value="El Nuro">El Nuro</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Titular</label>
+        <input type="text" id="titular" placeholder="Nombre del titular">
+      </div>
+      <div class="field small">
+        <label>Empadronados</label>
+        <input type="number" id="empadronados" min="0" value="0">
+      </div>
+      <div class="field small">
+        <label>Visitas</label>
+        <input type="number" id="visitas" min="0" value="0">
+      </div>
+      <div class="field small">
+        <label>Aptos</label>
+        <select id="aptos">
+          <option value="0">No</option>
+          <option value="1">Sí</option>
+        </select>
+      </div>
+      <div class="field" style="justify-content: flex-end;">
+        <label>&nbsp;</label>
+        <button type="submit" class="btn primary">💾 Guardar</button>
+      </div>
+    </form>
+
+
+    <table id="tabla">
+      <thead>
+        <tr>
+          <th>AA.HH</th>
+          <th>Titular</th>
+          <th>Empadronados</th>
+          <th>Visitas</th>
+          <th>Aptos</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+      <tfoot>
+        <tr>
+          <th>TOTAL</th>
+          <th></th>
+          <th id="total-emp">0</th>
+          <th id="total-vis">0</th>
+          <th id="total-apt">0</th>
+          <th></th>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.0/jspdf.plugin.autotable.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
